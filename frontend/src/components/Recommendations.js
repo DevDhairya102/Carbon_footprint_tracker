@@ -80,7 +80,7 @@ function Recommendations({ latestPrediction, setActiveTab }) {
     }
   };
 
-  const totalPossibleSavings = recs.reduce((acc, rec) => acc + rec.estimated_savings, 0);
+  
 
   if (recs.length === 0) {
     return (

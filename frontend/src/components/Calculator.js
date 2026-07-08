@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import DonutChart from './DonutChart';
 
 function Calculator({ setLatestPrediction, latestPrediction, setActiveTab }) {

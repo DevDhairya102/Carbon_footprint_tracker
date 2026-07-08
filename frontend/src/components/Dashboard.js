@@ -47,6 +47,7 @@ function Dashboard({ setActiveTab, latestPrediction, setLatestPrediction }) {
     }
 
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [latestPrediction]);
 
   const reconstructLatestPrediction = async (dbRecord) => {
