@@ -1,28 +1,33 @@
 /* Design System & Premium Light Eco Styling for Carbon Footprint Tracker */
 
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #f0fdf4; /* Eco soft mint/green background */
   --bg-secondary: #ffffff;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(16, 185, 129, 0.12);
-  --card-border-hover: rgba(16, 185, 129, 0.35);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(16, 185, 129, 0.08);
+  --card-border-hover: rgba(16, 185, 129, 0.28);
   
-  --primary: #059669;
-  --primary-hover: #047857;
-  --secondary: #10b981;
+  --primary: #10b981; /* Premium Emerald Eco Green */
+  --primary-hover: #059669;
+  --secondary: #06b6d4; /* Clean Cyan / Blue for fresh contrast */
+  --accent: #14b8a6; /* Teal */
   
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
   
-  --glow-green: rgba(16, 185, 129, 0.1);
-  --glow-blue: rgba(59, 130, 246, 0.1);
-  --glow-orange: rgba(249, 115, 22, 0.1);
-  --glow-red: rgba(239, 68, 68, 0.1);
+  --glow-green: rgba(16, 185, 129, 0.15);
+  --glow-blue: rgba(6, 182, 212, 0.15);
+  --glow-orange: rgba(249, 115, 22, 0.15);
+  --glow-red: rgba(239, 68, 68, 0.15);
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 30px -5px rgba(16, 185, 129, 0.06), 0 8px 15px -6px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 20px 40px -10px rgba(16, 185, 129, 0.12), 0 10px 15px -5px rgba(0, 0, 0, 0.03);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -38,6 +43,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .sidebar-logo {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
 }
 
 /* Scrollbars */
@@ -68,8 +78,8 @@ body {
 
 .main-content {
   padding: 2.5rem;
-  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.05), transparent 45%),
-              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.03), transparent 40%),
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.05), transparent 40%),
               var(--bg-primary);
   overflow-y: auto;
   height: 100vh;
@@ -78,8 +88,8 @@ body {
 /* Glassmorphism Card Utility */
 .glass-card {
   background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 1.5rem;
@@ -89,8 +99,8 @@ body {
 
 .glass-card:hover {
   border-color: var(--card-border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
 }
 
 /* Animations */

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import BarChart from './BarChart';
+import { API_BASE_URL } from '../config';
 
 function Sandbox({ latestPrediction, setLatestPrediction, setActiveTab }) {
   const [sandboxData, setSandboxData] = useState({
@@ -76,7 +77,7 @@ function Sandbox({ latestPrediction, setLatestPrediction, setActiveTab }) {
       };
 
       try {
-        const res = await fetch('http://127.0.0.1:8000/impact-calculator', {
+        const res = await fetch(`${API_BASE_URL}/impact-calculator`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -111,7 +112,7 @@ function Sandbox({ latestPrediction, setLatestPrediction, setActiveTab }) {
 
     try {
       // Save scenario to history DB
-      const histResponse = await fetch('http://127.0.0.1:8000/history', {
+      const histResponse = await fetch(`${API_BASE_URL}/history`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -122,7 +123,7 @@ function Sandbox({ latestPrediction, setLatestPrediction, setActiveTab }) {
       });
 
       // Fetch full prediction statistics with categories and recommendations to update active profile
-      const predResponse = await fetch('http://127.0.0.1:8000/predict', {
+      const predResponse = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

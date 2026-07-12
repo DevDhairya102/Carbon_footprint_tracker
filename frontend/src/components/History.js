@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import BarChart from './BarChart';
 import StatCard from './StatCard';
+import { API_BASE_URL } from '../config';
 
 function History({ setActiveTab }) {
   const [historyList, setHistoryList] = useState([]);
@@ -16,13 +17,13 @@ function History({ setActiveTab }) {
   const fetchHistoryAndStats = async () => {
     try {
       setLoading(true);
-      const histRes = await fetch('http://127.0.0.1:8000/history?limit=50');
+      const histRes = await fetch(`${API_BASE_URL}/history?limit=50`);
       if (histRes.ok) {
         const histData = await histRes.json();
         setHistoryList(histData.predictions || []);
       }
       
-      const statsRes = await fetch('http://127.0.0.1:8000/stats');
+      const statsRes = await fetch(`${API_BASE_URL}/stats`);
       if (statsRes.ok) {
         const statsData = await statsRes.json();
         setStats(statsData);

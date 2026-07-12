@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DonutChart from './DonutChart';
+import { API_BASE_URL } from '../config';
 
 function Calculator({ setLatestPrediction, latestPrediction, setActiveTab }) {
   const [step, setStep] = useState(1);
@@ -91,7 +92,7 @@ function Calculator({ setLatestPrediction, latestPrediction, setActiveTab }) {
       };
 
       try {
-        const response = await fetch('http://127.0.0.1:8000/impact-calculator', {
+        const response = await fetch(`${API_BASE_URL}/impact-calculator`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -125,7 +126,7 @@ function Calculator({ setLatestPrediction, latestPrediction, setActiveTab }) {
     };
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/predict', {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -160,7 +161,7 @@ function Calculator({ setLatestPrediction, latestPrediction, setActiveTab }) {
         "Cooking_With": formatMultiSelect(cookingOptions, "Stove")
       };
 
-      const response = await fetch('http://127.0.0.1:8000/history', {
+      const response = await fetch(`${API_BASE_URL}/history`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

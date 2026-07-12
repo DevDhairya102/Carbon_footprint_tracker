@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProgressBar from './ProgressBar';
+import { API_BASE_URL } from '../config';
 
 function GoalTracker({ latestPrediction }) {
   const [goals, setGoals] = useState([]);
@@ -18,7 +19,7 @@ function GoalTracker({ latestPrediction }) {
   const fetchGoals = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://127.0.0.1:8000/goals');
+      const res = await fetch(`${API_BASE_URL}/goals`);
       if (res.ok) {
         const data = await res.json();
         setGoals(data.goals || []);
@@ -42,7 +43,7 @@ function GoalTracker({ latestPrediction }) {
     const startingValue = latestPrediction ? latestPrediction.predicted_carbon_emission : 2500;
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/goals', {
+      const res = await fetch(`${API_BASE_URL}/goals`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -67,7 +68,7 @@ function GoalTracker({ latestPrediction }) {
   const handleUpdateCurrent = async (goalId) => {
     if (!editValue || isNaN(editValue)) return;
     try {
-      const res = await fetch(`http://127.0.0.1:8000/goals/${goalId}`, {
+      const res = await fetch(`${API_BASE_URL}/goals/${goalId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -88,7 +89,7 @@ function GoalTracker({ latestPrediction }) {
   const handleDeleteGoal = async (goalId) => {
     if (!window.confirm("Are you sure you want to delete this goal?")) return;
     try {
-      const res = await fetch(`http://127.0.0.1:8000/goals/${goalId}`, {
+      const res = await fetch(`${API_BASE_URL}/goals/${goalId}`, {
         method: 'DELETE'
       });
       if (res.ok) {

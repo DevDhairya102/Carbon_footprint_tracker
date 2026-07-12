@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE_URL } from '../config';
 
 function Recommendations({ latestPrediction, setActiveTab }) {
   const [recs, setRecs] = useState([]);
@@ -18,7 +19,7 @@ function Recommendations({ latestPrediction, setActiveTab }) {
     if (!latestPrediction) {
       async function fetchDefaultRecs() {
         try {
-          const res = await fetch('http://127.0.0.1:8000/predict', {
+          const res = await fetch(`${API_BASE_URL}/predict`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

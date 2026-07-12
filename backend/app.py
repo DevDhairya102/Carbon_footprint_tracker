@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from typing import Optional
 import joblib
 import pandas as pd
+import os
 
 from database import init_db, save_prediction, get_predictions, save_goal, get_goals, update_goal, delete_goal, get_stats
 from breakdown import get_breakdown
@@ -22,16 +23,33 @@ app = FastAPI(
     version="2.0.0",
 )
 
+# Robust CORS Configuration supporting local development and production URLs
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    origins = [url.strip() for url in frontend_url.split(",") if url.strip()]
+else:
+    origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
+# If FRONTEND_URL is set, allow credentials, otherwise disable to prevent browser CORS issues with * wildcard
+allow_creds = True if frontend_url else False
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_credentials=True,
+    allow_origins=origins if frontend_url else ["*"],
+    allow_credentials=allow_creds,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Load trained model (correct path)
-model = joblib.load("../models/final_carbon_model.pkl")
+# Load trained model (robust absolute path)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "..", "models", "final_carbon_model.pkl")
+model = joblib.load(MODEL_PATH)
 
 # Initialize database on startup
 init_db()

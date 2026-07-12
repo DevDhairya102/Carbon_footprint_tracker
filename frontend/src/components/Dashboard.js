@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StatCard from './StatCard';
 import DonutChart from './DonutChart';
+import { API_BASE_URL } from '../config';
 
 function Dashboard({ setActiveTab, latestPrediction, setLatestPrediction }) {
   const [stats, setStats] = useState({
@@ -18,14 +19,14 @@ function Dashboard({ setActiveTab, latestPrediction, setLatestPrediction }) {
       try {
         setLoading(true);
         // Fetch Stats
-        const statsRes = await fetch('http://127.0.0.1:8000/stats');
+        const statsRes = await fetch(`${API_BASE_URL}/stats`);
         if (statsRes.ok) {
           const statsData = await statsRes.json();
           setStats(statsData);
         }
 
         // Fetch History
-        const historyRes = await fetch('http://127.0.0.1:8000/history?limit=5');
+        const historyRes = await fetch(`${API_BASE_URL}/history?limit=5`);
         if (historyRes.ok) {
           const historyData = await historyRes.json();
           setRecentHistory(historyData.predictions || []);
@@ -52,7 +53,7 @@ function Dashboard({ setActiveTab, latestPrediction, setLatestPrediction }) {
 
   const reconstructLatestPrediction = async (dbRecord) => {
     try {
-      const response = await fetch('http://127.0.0.1:8000/predict', {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
