@@ -24,24 +24,25 @@ app = FastAPI(
 )
 
 # Robust CORS Configuration supporting local development and production URLs
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:
-    origins = [url.strip() for url in frontend_url.split(",") if url.strip()]
-else:
-    origins = [
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ]
-
-# If FRONTEND_URL is set, allow credentials, otherwise disable to prevent browser CORS issues with * wildcard
-allow_creds = True if frontend_url else False
+    for url in frontend_url.split(","):
+        url = url.strip()
+        if url:
+            if url.endswith("/"):
+                url = url[:-1]
+            origins.append(url)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins if frontend_url else ["*"],
-    allow_credentials=allow_creds,
+    allow_origins=origins,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
