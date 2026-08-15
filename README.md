@@ -1,4 +1,4 @@
-# 🌍 CarbonAI — AI-Powered Carbon Footprint Tracker
+#  CarbonAI — AI-Powered Carbon Footprint Tracker
 
 [![React](https://img.shields.io/badge/React-19.0-blue.svg?logo=react&logoColor=white)](https://react.dev)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
@@ -9,7 +9,7 @@ CarbonAI is a full-stack, premium Machine Learning web application designed to c
 
 ---
 
-## ✨ Features
+##  Features
 
 - **  Interactive Dashboard**: Live overview of carbon diagnostics (Total Scans, Latest Footprint, Average Emission, Best Score) with color-coded rating badges and global average percentile indicators.
 - **  Conic-Gradient CSS Charts**: High-fidelity category breakdown visualization (Transportation, Diet & Food, Energy, Waste, and Lifestyle) built entirely with pure CSS gradients to ensure speed and responsive scaling.
