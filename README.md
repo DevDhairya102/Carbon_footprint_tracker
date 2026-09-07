@@ -16,12 +16,12 @@ CarbonAI is a full-stack, premium Machine Learning web application designed to c
 - **  3-Step Calculator Wizard**: An intuitive lifestyle habit questionnaire using all 19 columns from the ML dataset.
 - **  Real-Time Preview Banner**: Backed by a debounced input listener that calls the `/impact-calculator` API endpoint, displaying your estimated carbon score *as you fill out your habits*.
 - **  Advanced Scenario Sandbox**: A simulation playground pre-populated with your baseline data. Tweak sliders and toggles (e.g. travel less, switch to solar energy) to instantly preview CO₂ savings or increases side-by-side with your profile baseline.
-- ** Goal Tracker & Gamification**: Set custom carbon reduction goals with deadlines. Progress bars animate and unlock milestone badges (🥉, 🥈, 🥇, 🏆) as your actual score drops.
+- ** Goal Tracker & Gamification**: Set custom carbon reduction goals with deadlines. Progress bars animate and unlock milestone badges (🥉, 🥈, ) as your actual score drops.
 - ** History Log & Trends**: A timeline auditing saved runs alongside a pure-CSS progression chart tracking your last 10 scans.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐       API Queries        ┌────────────────┐
